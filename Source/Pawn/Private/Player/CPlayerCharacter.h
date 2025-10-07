@@ -6,6 +6,9 @@
 #include "Character/CCharacter.h"
 #include "CPlayerCharacter.generated.h"
 
+struct FInputActionValue;
+class UInputAction;
+class UInputMappingContext;
 /**
  * 
  */
@@ -16,6 +19,10 @@ class ACPlayerCharacter : public ACCharacter
 
 public:
 	ACPlayerCharacter();
+
+	virtual void PawnClientRestart() override;
+	
+	virtual void SetupPlayerInputComponent(UInputComponent* PlayerInputComponent) override;
 	
 private:
 	UPROPERTY(VisibleDefaultsOnly, Category="View")
@@ -23,5 +30,23 @@ private:
 
 	UPROPERTY(VisibleDefaultsOnly, Category="View")
 	class UCameraComponent* Camera;
+
+	UPROPERTY(EditDefaultsOnly, Category="Input")
+	UInputMappingContext* GameplayIMC;
+
+	UPROPERTY(EditDefaultsOnly, Category="Input")
+	UInputAction* JumpIA;
 	
+	UPROPERTY(EditDefaultsOnly, Category="Input")
+	UInputAction* LookIA;
+
+	UPROPERTY(EditDefaultsOnly, Category="Input")
+	UInputAction* MoveIA;
+
+	void HandleLookInput(const FInputActionValue& InputActionValue);
+	void HandleMoveInput(const FInputActionValue& InputActionValue);
+
+	FVector GetLookRightDir() const;
+	FVector GetLookFwdDir() const;
+	FVector GetMoveFwdDir() const;
 };
